@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GeistMono } from "geist/font/mono";
+import { GeistPixelSquare } from "geist/font/pixel";
 import { GeistSans } from "geist/font/sans";
 import { getPreferences } from "@/lib/preferences";
 import "./globals.css";
@@ -16,7 +17,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang="fr"
       data-theme={theme}
       data-accent={accent}
-      className={`${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}
+      className={`${GeistSans.variable} ${GeistMono.variable} ${GeistPixelSquare.variable} h-full antialiased`}
     >
       <body className="min-h-full">{children}</body>
     </html>
