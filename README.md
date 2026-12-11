@@ -17,6 +17,16 @@ Utilise toujours `http://localhost:3000` : les passkeys sont liées au nom `loca
 
 Pour ajouter une autre passkey plus tard : `npm run atlas:enroll`.
 
+## Classeur de suivi
+
+Atlas lit le classeur Excel que Google Drive pour ordinateur synchronise sur ce PC. Son chemin est dans `ATLAS_EXCEL_PATH`, à renseigner dans `.env.local`.
+
+- La page **Synchronisation** compare le fichier au dernier import et liste chaque modification avant de l'importer.
+- Seules les cellules de saisie sont lues. Atlas refait les calculs lui-même, en centimes.
+- Si un libellé attendu a bougé, l'import est refusé : rien n'est lu au mauvais endroit. La correspondance est dans `src/lib/excel/mapping.ts`.
+- Chaque import est stocké chiffré. Atlas garde les 20 derniers.
+- `npm test` compare aussi le moteur de calcul au tableau d'amortissement de la banque, ligne par ligne, quand `ATLAS_EXCEL_PATH` est défini. Ce test ne s'exécute que sur ce PC : le dépôt ne contient aucune donnée réelle.
+
 ## Sécurité
 
 - Connexion par passkey, avec TOTP et codes de récupération en secours. Aucune inscription publique : `atlas:setup` refuse de recréer un compte.
@@ -31,5 +41,6 @@ Pour ajouter une autre passkey plus tard : `npm run atlas:enroll`.
 | Commande | Rôle |
 |---|---|
 | `npm test` | Tests unitaires (Vitest) |
+| `npm run test:coverage` | Tests avec couverture (100 % exigé sur `src/lib/finance`) |
 | `npm run typecheck` | Vérification TypeScript |
 | `npm run lint` | ESLint |

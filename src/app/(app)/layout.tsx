@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getPreferences } from "@/lib/preferences";
 import { requireSession } from "@/lib/security/session";
 import { logout, logoutEverywhere } from "../(auth)/actions";
@@ -10,10 +11,13 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-6">
       <header className="flex items-center justify-between py-6">
-        <span className="text-sm font-semibold tracking-[0.2em] uppercase">
+        <Link href="/" className="text-sm font-semibold tracking-[0.2em] uppercase">
           Atlas<span className="text-accent">.</span>
-        </span>
+        </Link>
         <div className="flex items-center gap-4">
+          <Link href="/sync" className="rounded-lg px-2.5 py-1.5 text-xs text-fg-muted hover:bg-surface-strong hover:text-fg">
+            Synchronisation
+          </Link>
           <AppearanceControls {...prefs} />
           <form action={logout}>
             <button className="rounded-lg px-2.5 py-1.5 text-xs text-fg-muted hover:bg-surface-strong hover:text-fg">Verrouiller</button>

@@ -71,3 +71,15 @@ model AuditLog {
 
   @@index([at])
 }
+
+// Imports validés du classeur de suivi. Le contenu est chiffré : un seul bloc par version.
+model ExcelImport {
+  id         String   @id @default(cuid())
+  importedAt DateTime @default(now())
+  fileHash   String
+  fileMtime  DateTime
+  changes    Int
+  payloadEnc String
+
+  @@index([importedAt])
+}
