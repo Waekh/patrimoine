@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// Compte unique, créé par `npm run atlas:setup`.
+model User {
+  id            String         @id @default(cuid())
+  createdAt     DateTime       @default(now())
+  totpSecretEnc String?        // chiffré AES-256-GCM
+  totpLastStep  Int?           // anti-rejeu TOTP
+  passkeys      Passkey[]
+  recoveryCodes RecoveryCode[]
+  sessions      Session[]
+}
+
+model Passkey {
+  id         String    @id // credential ID (base64url)
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  publicKey  Bytes
+  counter    Int
+  transports String?
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime?
+}
+
+model RecoveryCode {
+  id     String    @id @default(cuid())
+  userId String
+  user   User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  hash   String    @unique
+  usedAt DateTime?
+}
+
+model Session {
+  id         String   @id // sha256 du jeton du cookie
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  lastSeenAt DateTime @default(now())
+  expiresAt  DateTime
+  userAgent  String?
+}
+
+// Défi WebAuthn ou jeton d'enrôlement, à usage unique et courte durée.
+model AuthChallenge {
+  id        String   @id // sha256 de la valeur du cookie
+  kind      String   // "register" | "login" | "enroll"
+  challenge String
+  expiresAt DateTime
+}
+
+model AuthFailure {
+  id  String   @id @default(cuid())
+  at  DateTime @default(now())
+  ip  String?
+
+  @@index([at])
+}
+
+model AuditLog {
+  id     String   @id @default(cuid())
+  at     DateTime @default(now())
+  action String
+  detail String?
+
+  @@index([at])
+}

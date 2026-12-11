@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/* Thème : data-theme sur <html> (dark par défaut). Accent : data-accent (cyan | violet | emerald). */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+:root {
+  --bg: oklch(0.16 0.014 255);
+  --surface: oklch(0.2 0.016 255 / 0.72);
+  --surface-strong: oklch(0.23 0.018 255);
+  --border: oklch(1 0 0 / 0.07);
+  --border-strong: oklch(1 0 0 / 0.14);
+  --fg: oklch(0.96 0.005 255);
+  --fg-muted: oklch(0.74 0.012 255);
+  --fg-subtle: oklch(0.6 0.014 255);
+
+  --gain: oklch(0.78 0.14 158);
+  --loss: oklch(0.7 0.16 22);
+  --warn: oklch(0.82 0.13 80);
+  --neutral: oklch(0.74 0.012 255);
+
+  --accent: oklch(0.8 0.13 210);
+  --accent-fg: oklch(0.16 0.014 255);
+  --glow: oklch(0.8 0.13 210 / 0.35);
+}
+
+[data-accent="violet"] {
+  --accent: oklch(0.72 0.17 295);
+  --glow: oklch(0.72 0.17 295 / 0.35);
+}
+[data-accent="emerald"] {
+  --accent: oklch(0.78 0.15 160);
+  --glow: oklch(0.78 0.15 160 / 0.35);
+}
+
+[data-theme="light"] {
+  --bg: oklch(0.985 0.003 255);
+  --surface: oklch(1 0 0 / 0.8);
+  --surface-strong: oklch(1 0 0);
+  --border: oklch(0.2 0.02 255 / 0.08);
+  --border-strong: oklch(0.2 0.02 255 / 0.16);
+  --fg: oklch(0.2 0.02 255);
+  --fg-muted: oklch(0.42 0.02 255);
+  --fg-subtle: oklch(0.52 0.02 255);
+  --gain: oklch(0.52 0.13 158);
+  --loss: oklch(0.55 0.18 25);
+  --warn: oklch(0.6 0.13 70);
+  --accent: oklch(0.55 0.12 220);
+  --accent-fg: oklch(0.99 0 0);
+  --glow: oklch(0.55 0.12 220 / 0.25);
+}
+[data-theme="light"][data-accent="violet"] {
+  --accent: oklch(0.52 0.2 295);
+  --glow: oklch(0.52 0.2 295 / 0.25);
+}
+[data-theme="light"][data-accent="emerald"] {
+  --accent: oklch(0.52 0.13 160);
+  --glow: oklch(0.52 0.13 160 / 0.25);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-gain: var(--gain);
+  --color-loss: var(--loss);
+  --color-warn: var(--warn);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --radius-card: 1rem;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  color-scheme: dark;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  /* Halo très discret, pour éviter un aplat mort. */
+  background:
+    radial-gradient(80rem 40rem at 15% -10%, var(--glow), transparent 60%) no-repeat,
+    var(--bg);
+  background-blend-mode: normal;
+}
+
+/* Montants : chiffres tabulaires, ils ne « dansent » pas quand ils changent. */
+.amount {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Mode confidentialité (lot 9) : tout ce qui porte .amount se floute. */
+[data-privacy="on"] .amount {
+  filter: blur(0.45em);
+}
+
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(16px) saturate(1.2);
+  border-radius: var(--radius-card);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
