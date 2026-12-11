@@ -1,6 +1,0 @@
-.next
-node_modules
-public/assets
-src/db/migrations
-playwright-report
-test-results
